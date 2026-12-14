@@ -1,0 +1,11 @@
+{
+  "name": "academia-ia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Academia de IA para Desarrollo (sitio estático)",
+  "scripts": {
+    "sync-fonts": "mkdir -p fonts && cp node_modules/allo-font/fonts/webfonts/AlloVariableFriendly.woff2 node_modules/allo-font/OFL.txt fonts/",
+    "dev": "python3 -m http.server 5180"
+  },
+  "dependencies": { "allo-font": "^1.2.5" }
+}
