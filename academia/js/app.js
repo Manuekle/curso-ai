@@ -13,9 +13,17 @@
 
   /* ---------- tema ---------- */
   const root = document.documentElement;
-  const applyTheme = t => { const tb = document.getElementById('themeBtn'); if (tb) tb.textContent = t === 'light' ? '●' : '○'; root.classList.toggle('light', t === 'light'); root.classList.toggle('dark', t !== 'light'); };
-  applyTheme(state.theme);
-  $('#themeBtn').onclick = () => { state.theme = root.classList.contains('light') ? 'dark' : 'light'; applyTheme(state.theme); save(); };
+  /* Sin elección explícita se sigue al sistema operativo (como Tokenómetro). */
+  const sysDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const effTheme = () => state.theme || (sysDark && sysDark.matches ? 'dark' : 'light');
+  const applyTheme = () => {
+    if (state.theme === 'light' || state.theme === 'dark') root.dataset.theme = state.theme; else root.removeAttribute('data-theme');
+    const cur = effTheme();
+    $$('#themeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === cur)));
+  };
+  applyTheme();
+  $$('#themeSeg button').forEach(b => b.onclick = () => { state.theme = b.dataset.theme; applyTheme(); save(); });
+  if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', applyTheme);
   $('#resetBtn').onclick = () => {
     if (confirm('¿Borrar todo el progreso y los resultados de los quizzes?')) { state.done = {}; state.quiz = {}; save(); buildNav(); route(); }
   };
@@ -61,7 +69,7 @@
       '<div class="anim-in">' +
       '<div class="lesson-nav">' + circ(prev, 'p') + circ(next, 'n') + '</div>' +
       '<div class="crumb">' + m.part + (m.idx ? ' · Módulo ' + m.idx : '') + '</div>' +
-      '<h1>' + m.title + '</h1>' +
+      '<h1>' + m.title + '<span class="dot">.</span></h1>' +
       '<div class="meta"><span class="tag lvl">' + m.level + '</span><span class="tag">≈ ' + m.min + ' min</span>' + (m.quiz && m.quiz.length ? '<span class="tag">' + m.quiz.length + ' preguntas</span>' : '') + '</div>' +
       '<div class="card-wrap"><div id="body">' + m.html + '</div>' +
       (m.quiz && m.quiz.length ? '<section class="quiz"><h2>Autoevaluación</h2><div id="quiz"></div><div id="score" class="why"></div></section>' : '') +
@@ -71,7 +79,7 @@
       (next ? '<a class="next" href="#/' + next.id + '"><small>Siguiente →</small>' + next.title + '</a>' : '') +
       '</div></div>';
     const db = $('#doneBtn');
-    const paint = () => { db.textContent = state.done[m.id] ? '✓ Completado · clic para desmarcar' : 'Marcar módulo como completado'; db.classList.toggle('primary', !state.done[m.id]); };
+    const paint = () => { db.textContent = state.done[m.id] ? '✓ Completado · clic para desmarcar' : 'Marcar módulo como completado'; db.classList.toggle('primary', !state.done[m.id]); db.classList.toggle('done', !!state.done[m.id]); };
     paint();
     db.onclick = () => { state.done[m.id] = !state.done[m.id]; save(); paint(); buildNav(); };
     enhance(el); toc(el); widgets(el); quiz(m);
@@ -295,7 +303,7 @@
       f('win', 'Ventana total', 200000) + f('sys', 'System prompt + tools', 12000) + f('mcp', 'Definiciones de servidores MCP', 8000) +
       f('rules', 'CLAUDE.md / AGENTS.md', 2500) + f('hist', 'Historial de conversación', 40000) + f('files', 'Archivos y salidas de tools', 60000) + f('outr', 'Reserva para respuesta/razonamiento', 16000) +
       '</div><div class="meter" id="cm"></div><div class="legend" id="cl"></div><div class="out" id="co2"></div><div class="why" id="cw"></div>';
-    const cols = { sys: '#8a8a8a', mcp: '#6f9bd6', rules: '#4fa87a', hist: '#c9972f', files: '#c3a0e8', outr: '#d4605c' };
+    const cols = { sys: 'var(--faint)', mcp: 'var(--blue)', rules: 'var(--green)', hist: 'var(--orange)', files: 'var(--purple)', outr: 'var(--red)' };
     const names = { sys: 'System+tools', mcp: 'MCP', rules: 'Reglas', hist: 'Historial', files: 'Archivos/tools', outr: 'Reserva salida' };
     const run = () => {
       const g = k => Math.max(0, parseFloat($('[data-k=' + k + ']', el).value) || 0);

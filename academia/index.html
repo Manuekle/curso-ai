@@ -1,32 +1,39 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Academia de IA para Desarrollo</title>
 <meta name="description" content="De cero a agentes de desarrollo: prompting, Claude Code, Codex, OpenCode, skills, MCP, RAG, agentes, ingeniería inversa, evals y seguridad.">
-<meta name="theme-color" content="#101010">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="preload" href="fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="css/academia.css">
-<script>try{var s=JSON.parse(localStorage.getItem('academia.v1')||'{}');if(s.theme==='light'){document.documentElement.classList.replace('dark','light')}}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('academia.v1')||'{}');if(s.theme==='light'||s.theme==='dark'){document.documentElement.dataset.theme=s.theme}}catch(e){}</script>
 </head>
 <body>
 <header id="head">
-  <button id="menuBtn" class="pillbtn iconbtn" aria-label="Menú">⋯</button>
-  <a class="brand" href="#/ruta"><img src="logo.png" alt=""><b>Academia IA</b><small>para equipos de desarrollo</small></a>
+  <button id="menuBtn" class="pillbtn iconbtn" aria-label="Menú"><span class="sym">☰</span></button>
+  <a class="brand" href="#/ruta"><img src="logo.png" alt=""><b>Academia IA<i>.</i></b><small>para equipos de desarrollo</small></a>
   <span class="sp"></span>
   <div id="prog"><span id="progTxt">0/0</span><div class="bar"><i id="progBar"></i></div></div>
-  <button id="searchBtn" class="pillbtn" aria-label="Buscar"><span class="ico">⌕</span> Buscar <kbd>⌘K</kbd></button>
-  <button id="themeBtn" class="pillbtn iconbtn" aria-label="Cambiar tema" title="Tema claro / oscuro">○</button>
+  <button id="searchBtn" class="pillbtn" aria-label="Buscar"><span class="sym">⌕</span><span class="lbl">Buscar</span><kbd>⌘K</kbd></button>
 </header>
 <aside id="sidebar">
   <nav id="nav"></nav>
-  <div id="sidefoot"><button id="resetBtn">Reiniciar progreso</button></div>
+  <div id="sidefoot">
+    <fieldset><legend class="role-label" style="color:var(--muted-foreground)">Tema</legend>
+      <div class="seg" id="themeSeg"><button type="button" data-theme="light" aria-pressed="false"><span class="sym">☀</span> Claro</button><button type="button" data-theme="dark" aria-pressed="false"><span class="sym">☾</span> Oscuro</button></div>
+    </fieldset>
+    <button id="resetBtn">Reiniciar progreso</button>
+  </div>
 </aside>
 <main id="main"><article id="content"></article></main>
 <aside id="toc"></aside>
