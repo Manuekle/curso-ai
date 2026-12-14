@@ -93,7 +93,7 @@ a:hover{text-decoration-color:var(--foreground)}
 /* ---------- header ---------- */
 #head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:40;display:flex;align-items:center;gap:14px;padding:0 24px;background:color-mix(in oklab,var(--background) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--foreground);flex:none}
-.brand img{width:34px;height:34px;border-radius:11px;object-fit:cover}
+.brand img{width:34px;height:34px;display:block}
 .brand b{font-weight:800;font-variation-settings:"ROND" 100;letter-spacing:-.045em;font-size:22px;line-height:1}
 .brand b i{font-style:normal;color:var(--blue)}
 .brand small{color:var(--muted-foreground);font-size:12px;letter-spacing:.01em}
